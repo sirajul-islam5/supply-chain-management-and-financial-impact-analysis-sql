@@ -2,19 +2,13 @@
 
 An SQL project analyzing a multi-table supply chain dataset across sales performance, product profitability, supplier evaluation, delivery efficiency, and shipping cost impact. All analysis was performed in MySQL using a structured 4-table relational database covering 98,000+ order records. 
 
----
-
-## Project Overview
-
-Supply chain data rarely lives in one place, it's spread across orders, customers, products, and suppliers. This project simulates how a data analyst would connect those tables, ask real business questions, and surface actionable findings across four distinct analysis areas: sales, product performance, supplier performance, and financial impact.
-
 Every query in this project is annotated with its business question and the finding it produced — making the SQL file readable as both code and analysis documentation.
 
 ---
 
 ## Analysis Snippet
 
-![SQL Analysis Preview](sql_analysis_snippet.png)
+![Analysis Snippet](Image/Analysis_Snippet.png)
 
 ---
 
@@ -61,6 +55,67 @@ Every query in this project is annotated with its business question and the find
 | Which industries generate the highest revenue? | Automotive is highest; Construction is lowest |
 | Top 2 US regions by sales? | South and Midwest lead; Northeast is lowest |
 | Overall business performance? | 15,250 total sales; $118M total revenue |
+
+### SQL Code 
+
+```
+-- ## Sales and Customer Performance Analysis ## -- 
+SELECT * FROM customers;
+SELECT * FROM orders;
+-- Note: Common Column = Customer_ID
+
+## Which customer types generate the most revenue? 
+SELECT * FROM customers;
+SELECT * FROM orders;
+SELECT cus.Customer_Type, SUM(ord.sales_amount) AS total_sales_amount
+FROM customers AS cus
+INNER JOIN orders AS ord
+	ON cus.Customer_ID = ord.Customer_ID 
+GROUP BY cus.Customer_Type
+ORDER BY total_sales_amount DESC; 
+-- The institutional customers generate the most revenue 
+
+## Which industries generate the highest revenue?
+SELECT * FROM customers;
+SELECT * FROM orders;
+SELECT cus.Industry, SUM(ord.sales_amount) AS total_sales_amount
+FROM customers AS cus
+INNER JOIN orders AS ord
+	ON cus.Customer_ID = ord.Customer_ID
+GROUP BY cus.Industry 
+ORDER BY total_sales_amount DESC;
+-- The automotive industry generates the highest revenue and 
+-- The construction industry generates the lowest revenue 
+
+## Top 2 US regions with highest sales: 
+SELECT * FROM customers;
+SELECT * FROM orders;
+SELECT cus.Region, SUM(ord.sales_amount) AS total_sales_amount
+FROM customers AS cus 
+INNER JOIN orders AS ord
+	On cus.Customer_ID = ord.Customer_ID
+GROUP BY cus.Region 
+ORDER BY total_sales_amount DESC;
+-- South and Midwest are the top 2 regions with highes sales 
+-- Northeast region generates the lowest sales 
+
+## Overall Business Performance: 
+-- Total Sales, Maximum Sales Amount, Minimum Sales Amount, Total Sales Amount 
+SELECT * FROM customers;
+SELECT * FROM orders;
+SELECT 
+	COUNT(ord.Order_ID) AS total_sales, 
+    MAX(ord.sales_amount) AS maximum_sales_amount,
+	MIN(ord.sales_amount) AS minimum_sales_amount, 
+    SUM(ord.sales_amount) AS total_sales_amount
+FROM customers AS cus
+INNER JOIN orders AS ord
+	ON cus.Customer_ID = ord.Customer_ID;
+-- Total Sales = 15250 
+-- Maximum Sales Amount = 88720.19 
+-- Minimum Sales Amount = 6.30 
+-- Total Sales Amount = 118005124.31 
+```
 
 ---
 
@@ -131,9 +186,9 @@ Based on the analysis findings:
 
 | File | Description |
 |------|-------------|
-| `analysis_file.sql` | Full SQL script — database setup, data type normalization, and all analysis queries with inline findings |
-| `report.pdf` | Written summary report covering KPIs, key findings, data structure, and recommendations |
-| `sql_analysis_snippet.png` | Screenshot of the SQL analysis in MySQL Workbench |
+| `SQL_File.sql` | Full SQL script — database setup, data type normalization, and all analysis queries with inline findings |
+| `Report.pdf` | Written summary report covering KPIs, key findings, data structure, and recommendations |
+| `Analysis_Snippet.png` | Screenshot of the SQL analysis in MySQL Workbench |
 
 ---
 
