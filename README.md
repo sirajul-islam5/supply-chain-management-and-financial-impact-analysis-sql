@@ -4,7 +4,7 @@
 
 ---
 
-A data analytics project analyzing a multi-table supply chain dataset across sales performance, product profitability, supplier evaluation, delivery efficiency, and shipping cost impact. All analysis was performed in MySQL using a structured 4-table relational database covering 98,000+ order records. 
+A data analytics project analyzing a multi-table supply chain dataset across sales performance, product profitability, supplier evaluation, delivery efficiency, and shipping cost impact. All analysis was performed in MySQL using a structured 4-table relational database covering 98,000+ order records.
 
 Every query in this project is annotated with its business question and the finding it produced — making the SQL file readable as both code and analysis documentation.
 
