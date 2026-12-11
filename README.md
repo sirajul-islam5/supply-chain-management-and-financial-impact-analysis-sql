@@ -170,17 +170,6 @@ The query joins `customers` with `orders` and compares total sales against total
 | Gross Profit Calculation | `SUM(sales_amount) - SUM(quantity × unit_cost)` |
 
 ---
-
-## Recommendations
-
-Based on the analysis findings:
-
-1. **Investigate Multi-Pack Impact Wrench shipping cost** — it generates the highest gross profit but also the highest shipping cost ($168,180), which could be significantly eroding margin
-
-2. **Review the Northeast region's gross profit** — it is the lowest performing region despite not being the lowest in raw sales, suggesting a cost or margin issue worth investigating
-
-3. **Investigate Construction and Food Service industries** — both are the lowest sales-generating industries across the entire customer base and may benefit from targeted sales or pricing strategy review
-
 ---
 ---
 
