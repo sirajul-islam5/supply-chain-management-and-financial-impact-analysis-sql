@@ -258,14 +258,6 @@ Tools (6.01M, 14.58%), Packaging (5.97M, 14.48%), and Cleaning & Facility (5.88M
 
 ---
 
-### Tools & Technologies
-
-- **Power BI Desktop** for data modeling, DAX measures, and dashboard design
-- **SQL** for the exploratory analysis and KPI validation (see the SQL section above)
-- **Data model:** Star/snowflake schema with one fact table and three dimension tables
-
----
-
 ### How to Use
 
 1. Download the `.pbix` file and open it in Power BI Desktop.
